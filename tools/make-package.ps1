@@ -1,7 +1,8 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-  第三方作者：把已编译的插件 DLL 打成市场 zip，并可选更新 marketplace.json。
+  第三方作者（rust 分支）：把 cargo build --release 产出的插件 DLL 打成市场 zip，并可选更新 marketplace.json。
+  用法示例：-DllDir ".\target\release" -EntryDll "my_weather_plugin.dll" ...
 #>
 param(
     [Parameter(Mandatory = $true)][string]$DllDir,
@@ -12,7 +13,7 @@ param(
     [Parameter(Mandatory = $true)][string]$Description,
     [Parameter(Mandatory = $true)][string]$EntryDll,
     [string]$Homepage = "",
-    [string]$MinAppVersion = "0.1.15",
+    [string]$MinAppVersion = "0.1.55",
     [int]$AbstractionsMajor = 1,
     [switch]$SkipCatalogUpdate
 )
@@ -32,10 +33,10 @@ $pkgDir = Join-Path $marketRoot "packages"
 $staging = Join-Path $env:TEMP ("gbot-mkt-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force -Path $pkgDir, $staging | Out-Null
 
-$banned = @("GBot.PluginAbstractions.dll", "GBot.Core.dll", "gbot.dll", "gbot.exe")
+$banned = @("GBot.PluginAbstractions.dll", "GBot.Core.dll", "BotDock.dll", "BotDock.exe", "gbot.dll", "gbot.exe", "botdock.exe")
 Get-ChildItem $dllDirFull -Filter *.dll | ForEach-Object {
     if ($banned -contains $_.Name) { Write-Host "Skip banned: $($_.Name)"; return }
-    if ($_.Name -like "Avalonia*") { Write-Host "Skip Avalonia: $($_.Name)"; return }
+    if ($_.Name -like "Avalonia*" -or $_.Name -like "GBot.Desktop*") { Write-Host "Skip host file: $($_.Name)"; return }
     Copy-Item $_.FullName (Join-Path $staging $_.Name) -Force
 }
 

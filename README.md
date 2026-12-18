@@ -1,46 +1,25 @@
-﻿# GBot 插件市场
+﻿# GBot-PluginMarketplace（rust 分支）
 
-公开的插件目录与包分发仓库。GBot 客户端默认从此拉取清单并安装插件。
+本分支仅供 **Rust 版 BotDock** 使用：`marketplace.json` 与 `packages/` 只收录用 Rust 插件契约编译的原生动态库插件（`cdylib`，导出 `gbot_plugin_entry`）。
 
-- 市场仓：https://github.com/a1515333102/GBot-PluginMarketplace  
-- 插件契约（公开）：https://github.com/a1515333102/GBot.PluginAbstractions  
+- 插件契约（Rust）：https://github.com/a1515333102/GBot.PluginAbstractions/tree/rust
+- 开发文档：https://github.com/a1515333102/GBot.PluginAbstractions/blob/rust/rust/%E5%BC%80%E5%8F%91%E6%96%87%E6%A1%A3.md
+- 上架流程：见 [CONTRIBUTING.md](CONTRIBUTING.md)
 
-> GBot 主程序可为私有；上架**不需要**主仓库权限。
+## 重要限制
 
-## 用户怎么装
+- **不要放 C# 插件 DLL**：C# 插件与 Rust 宿主 ABI 不兼容，无法加载。
+- 插件 zip 根目录平铺，只包含入口 DLL（及私有依赖 DLL）、可选 `plugin.json`；禁止打包宿主/契约相关文件。
+- 当前清单为空，待 Rust 原生插件发布后按 CONTRIBUTING 上架。
 
-打开 GBot → **插件** → **市场** → **刷新清单** → **安装** → 在「已安装」打开开关。
+## 客户端默认清单
 
-清单地址：
+`https://raw.githubusercontent.com/a1515333102/GBot-PluginMarketplace/rust/marketplace.json`
 
-`https://raw.githubusercontent.com/a1515333102/GBot-PluginMarketplace/master/marketplace.json`
-
-## 作者怎么发布（提 PR）
-
-详细步骤见 **[CONTRIBUTING.md](./CONTRIBUTING.md)**。
-
-一句话：
-
-1. 引用公开的 `GBot.PluginAbstractions` 写插件  
-2. 打 zip（勿含 Abstractions / Avalonia）  
-3. Fork 本仓 → 放进 `packages/` + 改 `marketplace.json` → 提 PR  
-4. 合并后即可被用户安装  
-
-## 目录
-
-| 路径 | 说明 |
-|------|------|
-| `marketplace.json` | 市场清单 |
-| `packages/*.zip` | 插件包 |
-| `tools/make-package.ps1` | 从 DLL 目录打 zip 并更新清单 |
-| `CONTRIBUTING.md` | 上架规范 |
-
-## 安全
-
-插件与宿主同进程，无沙箱。请只安装 / 只合并可信来源。
+Rust 版 BotDock 默认读取本分支；`config/app.json` 的 `marketplace.catalogUrl` 可覆盖。
 
 ---
 
 ## rust 分支说明
 
-本分支仅供 Rust 版 BotDock 使用：清单仅收录与 Rust 版 ABI（`gbot_plugin_entry` C ABI）兼容的插件，**不得放入 C# 版插件包**（C# DLL 与 Rust 宿主不兼容，会被加载失败）。当前清单为空，待 Rust 原生插件发布后再上架。
+本分支与 `master`（C# 版市场）内容隔离：C# 版继续使用 `master` 分支清单与 C# 插件包。

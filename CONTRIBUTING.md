@@ -1,122 +1,107 @@
-# 如何上架插件（提 PR）
+# 如何上架 Rust 插件（向 rust 分支提 PR）
 
-GBot 主程序仓库是**私有**的。第三方作者**不需要**访问主仓，按下面做即可。
-
-## 总流程
-
-1. 用公开契约开发插件  
-2. 打成符合规范的 zip，算 sha256  
-3. Fork 本仓库 → 放入 `packages/` + 改 `marketplace.json` → 提 Pull Request  
-4. 维护者审核合并后，用户刷新市场即可安装  
+1. 用 Rust 插件契约开发原生插件（`cdylib`）
+2. `cargo build --release`，把产物 DLL 打成扁平 zip，算 sha256
+3. Fork 本仓库 → 基于 **`rust` 分支** 放入 `packages/` + 改 `marketplace.json` → 提 Pull Request（目标分支选 `rust`）
+4. 维护者审核合并后，Rust 版用户刷新市场即可安装
 
 ---
 
 ## 1. 开发插件
 
-克隆公开契约：
+契约仓库（`rust` 分支）：
 
-https://github.com/a1515333102/GBot.PluginAbstractions
+https://github.com/a1515333102/GBot.PluginAbstractions/tree/rust
 
-在插件 `.csproj` 里引用，且 **不要**复制 Abstractions DLL：
+`Cargo.toml` 示例：
 
-```xml
-<ProjectReference Include="路径\GBot.PluginAbstractions.csproj">
-  <Private>false</Private>
-</ProjectReference>
+```toml
+[package]
+name = "my-weather-plugin"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+gbot-plugin-api = { git = "https://github.com/a1515333102/GBot.PluginAbstractions", branch = "rust" }
+serde_json = "1"
 ```
 
-`PluginInfo.Id` 用稳定英文，例如 `my_weather`（不要用中文当 id）。
+实现 `gbot_plugin_entry` 与 `PluginEntry` 回调（详见开发文档 `rust/开发文档.md`）。
+`PluginInfo.id` 用稳定英文（如 `my_weather`，不要用中文当 id）。
+`abstractionsMajor` 填 **1**（与契约 `ABI_MAJOR` 一致）；`minAppVersion` 填最低宿主版本（当前 Rust 宿主 0.1.55）。
 
-`abstractionsMajor` 必须为 **1**（与当前契约主版本一致）。
-
----
+> **不要提交 C# 插件 DLL**：C# 与 Rust 宿主 ABI 不兼容。
 
 ## 2. 打 zip
 
-Release 编译后，把**入口 DLL**（以及你自己的私有依赖 DLL，若有）打成扁平 zip：
+```bash
+cargo build --release
+# 产物：target/release/my_weather_plugin.dll（Windows）
+```
+
+zip 结构（根目录平铺）：
 
 ```
 my_weather-1.0.0.zip
-  ├─ MyWeather.dll          ← 入口
-  ├─ SomePrivateDep.dll     ← 可选
-  └─ plugin.json            ← 可选，建议带
+  ├─ my_weather_plugin.dll   ← 入口（entryDll 填该文件名）
+  ├─ SomePrivateDep.dll      ← 可选，私有依赖 DLL
+  └─ plugin.json             ← 可选，建议带 {"id":"my_weather","name":"天气"}
 ```
 
 **禁止打进 zip：**
 
-- `GBot.PluginAbstractions.dll`
-- `Avalonia*.dll`
-- 宿主 / `GBot.Core` 等
+- `BotDock.exe` / `botdock.exe`、`BotDock.dll`、`gbot.exe`、`gbot.dll`
+- `GBot.Core.dll`、`GBot.PluginAbstractions.dll`、`Avalonia*.dll`、`GBot.Desktop*`
+- 任何 C# 插件 DLL
 
-可用本仓脚本（已有编译好的 DLL 目录时）：
+可用脚本打包（把 `-DllDir` 指向 `target/release`）：
 
 ```powershell
 .\tools\make-package.ps1 `
-  -DllDir ".\bin\Release" `
+  -DllDir ".\target\release" `
   -Id "my_weather" `
   -Name "天气" `
   -Version "1.0.0" `
   -Author "你的名字" `
   -Description "查天气" `
-  -EntryDll "MyWeather.dll" `
-  -MinAppVersion "0.1.15"
+  -EntryDll "my_weather_plugin.dll"
 ```
 
-会生成 `packages/my_weather-1.0.0.zip`，并打印 sha256；也可自动改 `marketplace.json`。
+脚本会生成 `packages/<id>-<version>.zip` 并更新 `marketplace.json`（算 sha256）。
 
-手动算哈希（PowerShell）：
+## 3. 清单字段
 
-```powershell
-(Get-FileHash -Algorithm SHA256 .\packages\my_weather-1.0.0.zip).Hash.ToLowerInvariant()
-```
-
----
-
-## 3. 改 marketplace.json
-
-在 `plugins` 数组里增加一项（或更新同 `id` 的版本）：
-
-```json
-{
-  "id": "my_weather",
-  "name": "天气",
-  "version": "1.0.0",
-  "author": "你的名字",
-  "description": "查天气",
-  "homepage": "https://github.com/你/仓库",
-  "minAppVersion": "0.1.15",
-  "abstractionsMajor": 1,
-  "downloadUrl": "packages/my_weather-1.0.0.zip",
-  "sha256": "（小写 hex）",
-  "entryDll": "MyWeather.dll"
-}
-```
-
-`downloadUrl` 用相对路径 `packages/xxx.zip` 即可。
-
-同步改顶层 `updatedAt`（UTC）。
-
----
+| 字段 | 说明 |
+|------|------|
+| `id` | 稳定 SKU，与 `PluginInfo.id` 一致 |
+| `name` / `version` / `author` / `description` / `homepage` | 展示信息 |
+| `minAppVersion` | 最低宿主版本（SemVer） |
+| `abstractionsMajor` | 固定 `1`（宿主 `ABI_MAJOR`） |
+| `downloadUrl` | `packages/<id>-<version>.zip`（相对清单目录）或 https 地址 |
+| `sha256` | zip 的 SHA-256（小写 hex），强制校验 |
+| `entryDll` | 入口动态库文件名（如 `my_weather_plugin.dll`） |
 
 ## 4. 提 Pull Request
 
-1. Fork https://github.com/a1515333102/GBot-PluginMarketplace  
-2. 提交：
+1. Fork https://github.com/a1515333102/GBot-PluginMarketplace
+2. 切到 `rust` 分支，提交：
    - `packages/你的插件-版本.zip`
    - 更新后的 `marketplace.json`
-3. 打开 PR，说明插件做什么、测试过的 GBot 版本  
-4. 等维护者合并  
+3. 打开 PR（base 选 `rust`），说明插件做什么、测试过的 Rust 版 BotDock 版本
+4. 等维护者合并
 
-合并后用户：**GBot → 插件 → 市场 → 刷新清单 → 安装**（安装后默认关闭，需手动开开关）。
+合并后用户：**BotDock → 插件 → 市场 → 刷新清单 → 安装**（安装后默认关闭，需手动开开关）。
 
----
+## 5. 审核会看什么
 
-## 审核会看什么
-
-- zip 能否解压、有入口 DLL、无禁止程序集  
-- sha256 是否匹配  
-- `id` 是否稳定、是否与已有插件冲突  
-- `minAppVersion` / `abstractionsMajor` 是否合理  
-- 是否明显恶意 / 不可信  
+- 入口 DLL 导出 `gbot_plugin_entry`，`abi_version` 为 `1.13.x`（主+次版本与宿主一致）
+- zip 能否解压、有入口 DLL、无宿主文件 / 无 C# DLL / 无 `..` 路径
+- sha256 是否匹配
+- `id` 是否稳定、是否与已有插件冲突
+- `minAppVersion` / `abstractionsMajor` 是否合理
+- 是否明显恶意 / 不可信
 
 插件与宿主**同进程**，无沙箱——请只提交你信任、可维护的代码。
