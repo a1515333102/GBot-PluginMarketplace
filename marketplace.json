@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T03:06:46Z",
+  "updatedAt": "2026-12-18T03:39:28Z",
   "plugins": [
     {
       "id": "backend",
@@ -14,6 +14,19 @@
       "downloadUrl": "packages/backend-1.0.14.zip",
       "sha256": "443adc74a52a37fad23303cf31ddb16aa3597268b9f6b98b42f6fa21432598a6",
       "entryDll": "gbot_plugin_backend.dll"
+    },
+    {
+      "id": "gh_release_watch",
+      "name": "GitHub 版本监控",
+      "version": "1.3.3",
+      "author": "故里",
+      "description": "监控 GitHub 新版本推多群；「获取版本」仅设置的 AppID 回复，点击产品名发送最新更新日志",
+      "homepage": "",
+      "minAppVersion": "0.1.55",
+      "abstractionsMajor": 1,
+      "downloadUrl": "packages/gh_release_watch-1.3.3.zip",
+      "sha256": "a773b54a862db5b900e9fb5d7780a5efd8725b27c5487e28944496dfd76ae876",
+      "entryDll": "gbot_plugin_gh_release_watch.dll"
     }
   ]
 }
