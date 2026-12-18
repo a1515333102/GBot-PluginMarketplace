@@ -1,5 +1,19 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T01:06:00Z",
-  "plugins": []
+  "updatedAt": "2026-12-18T03:06:46Z",
+  "plugins": [
+    {
+      "id": "backend",
+      "name": "Backend",
+      "version": "1.0.14",
+      "author": "故里",
+      "description": "代发",
+      "homepage": "",
+      "minAppVersion": "0.1.55",
+      "abstractionsMajor": 1,
+      "downloadUrl": "packages/backend-1.0.14.zip",
+      "sha256": "443adc74a52a37fad23303cf31ddb16aa3597268b9f6b98b42f6fa21432598a6",
+      "entryDll": "gbot_plugin_backend.dll"
+    }
+  ]
 }
