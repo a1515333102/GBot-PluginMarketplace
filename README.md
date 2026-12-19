@@ -18,6 +18,7 @@
 | `backend` | Backend | 1.0.14 | `gbot_plugin_backend.dll` | 代发（HTTP 代发协议、群绑定、入退群提示、设置面板） |
 | `gh_release_watch` | GitHub 版本监控 | 1.3.3 | `gbot_plugin_gh_release_watch.dll` | 监控 GitHub Releases 新版本推多群；「获取版本」列表与点击产品名发送更新日志 |
 | `join_verify` | 入群核验 | 1.0.0 | `gbot_plugin_join_verify.dll` | 入群申请按答案核验飞鸟快验账号/卡号，不存在自动拒绝、存在可选自动同意，定时轮询兜底 |
+| `guli_group_admin` | 故里群管 | 2.6.123 | `gbot_plugin_guli_group_admin.dll` | 群管理：关键词撤回/禁言/问答/入群审批/成员流水/邀请统计/定时消息/娱乐点歌/发言统计/官方号管理/发卡与卡密/DNF 私服(DOF) 等 |
 
 ## 客户端默认清单
 

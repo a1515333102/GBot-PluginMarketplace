@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18T04:27:16Z",
+  "updatedAt": "2026-12-19T01:58:41Z",
   "plugins": [
     {
       "id": "backend",
@@ -40,6 +40,19 @@
       "downloadUrl": "packages/join_verify-1.0.0.zip",
       "sha256": "e540720b5393bb0112efb834002b8bc0f8567857ff9d5a54f2ae009241799ae8",
       "entryDll": "gbot_plugin_join_verify.dll"
+    },
+    {
+      "id": "guli_group_admin",
+      "name": "故里群管",
+      "version": "2.6.123",
+      "author": "故里",
+      "description": "群管理：关键词撤回/禁言/问答/入群审批/成员流水/邀请统计/定时消息/娱乐点歌/发言统计/官方号管理/发卡与卡密/DNF 私服(DOF) 等",
+      "homepage": "https://github.com/a1515333102/GBot",
+      "minAppVersion": "0.1.55",
+      "abstractionsMajor": 1,
+      "downloadUrl": "packages/guli_group_admin-2.6.123.zip",
+      "sha256": "3c06f63f4555a748634a729c572e296358b7abc69513e35bbbc001784161338a",
+      "entryDll": "gbot_plugin_guli_group_admin.dll"
     }
   ]
 }
