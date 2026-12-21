@@ -1,58 +1,58 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-20T06:14:26Z",
-  "plugins": [
-    {
-      "id": "backend",
-      "name": "Backend",
-      "version": "1.0.15",
-      "author": "故里",
-      "description": "代发",
-      "homepage": "",
-      "minAppVersion": "0.1.55",
-      "abstractionsMajor": 1,
-      "downloadUrl": "packages/backend-1.0.15.zip",
-      "sha256": "19f60b85cf946b45a0485da4db35530352861d0c10fb2b0cc3dfac71c6e89121",
-      "entryDll": "gbot_plugin_backend.dll"
-    },
-    {
-      "id": "gh_release_watch",
-      "name": "GitHub 版本监控",
-      "version": "1.3.3",
-      "author": "故里",
-      "description": "监控 GitHub 新版本推多群；「获取版本」仅设置的 AppID 回复，点击产品名发送最新更新日志",
-      "homepage": "",
-      "minAppVersion": "0.1.55",
-      "abstractionsMajor": 1,
-      "downloadUrl": "packages/gh_release_watch-1.3.3.zip",
-      "sha256": "a773b54a862db5b900e9fb5d7780a5efd8725b27c5487e28944496dfd76ae876",
-      "entryDll": "gbot_plugin_gh_release_watch.dll"
-    },
-    {
-      "id": "join_verify",
-      "name": "入群核验",
-      "version": "1.0.0",
-      "author": "故里",
-      "description": "入群申请按申请答案判断飞鸟快验账号/卡号是否存在，不存在自动拒绝；10 分钟轮询兜底",
-      "homepage": "",
-      "minAppVersion": "0.1.55",
-      "abstractionsMajor": 1,
-      "downloadUrl": "packages/join_verify-1.0.0.zip",
-      "sha256": "e540720b5393bb0112efb834002b8bc0f8567857ff9d5a54f2ae009241799ae8",
-      "entryDll": "gbot_plugin_join_verify.dll"
-    },
-    {
-      "id": "guli_group_admin",
-      "name": "故里群管",
-      "version": "2.6.125",
-      "author": "故里",
-      "description": "群管理：关键词撤回/禁言/问答/入群审批/成员流水/邀请统计/定时消息/娱乐点歌/发言统计/官方号管理/发卡与卡密/DNF 私服(DOF) 等",
-      "homepage": "https://github.com/a1515333102/GBot",
-      "minAppVersion": "0.1.55",
-      "abstractionsMajor": 1,
-      "downloadUrl": "packages/guli_group_admin-2.6.125.zip",
-      "sha256": "f310b8f7ecafada9250b3ec95a2423a1215e2cfa2a595c390d75a059fbe6ee38",
-      "entryDll": "gbot_plugin_guli_group_admin.dll"
-    }
-  ]
+    "schemaVersion":  1,
+    "updatedAt":  "2026-12-21T03:34:27Z",
+    "plugins":  [
+                    {
+                        "id":  "backend",
+                        "name":  "Backend",
+                        "version":  "1.0.15",
+                        "author":  "故里",
+                        "description":  "代发",
+                        "homepage":  "",
+                        "minAppVersion":  "0.1.55",
+                        "abstractionsMajor":  1,
+                        "downloadUrl":  "packages/backend-1.0.15.zip",
+                        "sha256":  "19f60b85cf946b45a0485da4db35530352861d0c10fb2b0cc3dfac71c6e89121",
+                        "entryDll":  "gbot_plugin_backend.dll"
+                    },
+                    {
+                        "id":  "gh_release_watch",
+                        "name":  "GitHub 版本监控",
+                        "version":  "1.3.3",
+                        "author":  "故里",
+                        "description":  "监控 GitHub 新版本推多群；「获取版本」仅设置的 AppID 回复，点击产品名发送最新更新日志",
+                        "homepage":  "",
+                        "minAppVersion":  "0.1.55",
+                        "abstractionsMajor":  1,
+                        "downloadUrl":  "packages/gh_release_watch-1.3.3.zip",
+                        "sha256":  "a773b54a862db5b900e9fb5d7780a5efd8725b27c5487e28944496dfd76ae876",
+                        "entryDll":  "gbot_plugin_gh_release_watch.dll"
+                    },
+                    {
+                        "id":  "join_verify",
+                        "name":  "入群核验",
+                        "version":  "1.0.0",
+                        "author":  "故里",
+                        "description":  "入群申请按申请答案判断飞鸟快验账号/卡号是否存在，不存在自动拒绝；10 分钟轮询兜底",
+                        "homepage":  "",
+                        "minAppVersion":  "0.1.55",
+                        "abstractionsMajor":  1,
+                        "downloadUrl":  "packages/join_verify-1.0.0.zip",
+                        "sha256":  "e540720b5393bb0112efb834002b8bc0f8567857ff9d5a54f2ae009241799ae8",
+                        "entryDll":  "gbot_plugin_join_verify.dll"
+                    },
+                    {
+                        "id":  "故里群管",
+                        "name":  "故里群管",
+                        "version":  "2.6.125",
+                        "author":  "故里",
+                        "description":  "群管理插件",
+                        "homepage":  "",
+                        "minAppVersion":  "0.1.55",
+                        "abstractionsMajor":  1,
+                        "downloadUrl":  "packages/故里群管-2.6.125.zip",
+                        "sha256":  "af17f48db7dee14bd7c931e2dd2b720a30998ef6f58955531eb2de57774f8e3a",
+                        "entryDll":  "故里群管.dll"
+                    }
+                ]
 }
