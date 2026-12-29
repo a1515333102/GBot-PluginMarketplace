@@ -1,6 +1,6 @@
 {
     "schemaVersion":  1,
-    "updatedAt":  "2026-12-26T04:50:30Z",
+    "updatedAt":  "2026-12-29T00:45:55Z",
     "plugins":  [
                     {
                         "id":  "backend",
@@ -44,14 +44,14 @@
                     {
                         "id":  "故里群管",
                         "name":  "故里群管",
-                        "version":  "2.6.126",
+                        "version":  "2.6.127",
                         "author":  "故里",
                         "description":  "群管理插件",
                         "homepage":  "",
                         "minAppVersion":  "0.1.55",
                         "abstractionsMajor":  1,
-                        "downloadUrl":  "packages/故里群管-2.6.126.zip",
-                        "sha256":  "2aa3fa3ef19d3c56935cc91cf3919bdbebea50a952c808cf6681501b7bf459cd",
+                        "downloadUrl":  "packages/故里群管-2.6.127.zip",
+                        "sha256":  "5d516bfefc8347b582602a6480e1156300c782566bdea38871162f1ee87a1b4b",
                         "entryDll":  "故里群管.dll"
                     }
                 ]
